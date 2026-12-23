@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de Triagem de Crédito | Daniel Sá</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:32px}
+.caixa{max-width:680px;margin:0 auto;background:#1e293b;border-radius:14px;padding:24px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:#94a3b8;margin-bottom:20px;line-height:1.5}
+.aviso{background:#7f1d1d;color:#fecaca;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-weight:bold}
+label{display:block;font-size:14px;margin:16px 0 6px}
+input[type=range]{width:100%}
+.resultado{margin-top:22px;border-radius:10px;padding:18px;background:#0f172a;line-height:1.7}
+.decisao{font-size:26px;font-weight:bold}
+a{color:#38bdf8}
+</style>
+</head>
+<body>
+<div class="caixa">
+<h1>Simulador de Triagem de Crédito</h1>
+<div class="sub">Projeto de Daniel de Oliveira Sá, estudante de Administração e de Análise e Desenvolvimento de Sistemas na FAESA. Mexa nos controles e veja a decisão mudar, com os pontos de cada fator.</div>
+<div class="aviso">Dados fictícios, apenas para estudo. Nenhum cliente real é analisado aqui.</div>
+<label>Score de crédito: <b id="vScore">680</b></label>
+<input id="score" type="range" min="300" max="1000" value="680">
+<label>Comprometimento de renda: <b id="vComp">35%</b></label>
+<input id="comp" type="range" min="0" max="80" value="35">
+<label>Atrasos nos últimos 12 meses: <b id="vAtr">1</b></label>
+<input id="atr" type="range" min="0" max="5" value="1">
+<label>Uso do limite atual: <b id="vUso">70%</b></label>
+<input id="uso" type="range" min="0" max="100" value="70">
+<div class="resultado" id="resultado"></div>
+<p>Veja também o <a href="dashboard.html">painel da carteira com 500 clientes sintéticos</a> e o código no <a href="https://github.com/DanielSa-art/analise-de-credito">GitHub</a>.</p>
+<p>Projeto desenvolvido com apoio de IA, para fins de estudo e portfólio.</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+function calcular() {
+  const score = +$('score').value;
+  const comp = +$('comp').value / 100;
+  const atr = +$('atr').value;
+  const uso = +$('uso').value / 100;
+  $('vScore').textContent = score;
+  $('vComp').textContent = $('comp').value + '%';
+  $('vAtr').textContent = atr;
+  $('vUso').textContent = $('uso').value + '%';
+  const pScore = score < 550 ? 35 : score < 650 ? 20 : score < 750 ? 8 : 0;
+  const pComp = comp > 0.45 ? 25 : comp > 0.30 ? 12 : 0;
+  const pAtr = atr * 10;
+  const pUso = uso > 0.80 ? 15 : uso > 0.60 ? 7 : 0;
+  const total = pScore + pComp + pAtr + pUso;
+  const decisao = total < 25 ? 'Aprovar' : total < 50 ? 'Revisão manual' : 'Recusar';
+  const cor = total < 25 ? '#22c55e' : total < 50 ? '#f59e0b' : '#ef4444';
+  const prob = Math.min(75, 3 + total * 0.6).toFixed(1).replace('.', ',');
+  $('resultado').innerHTML =
+    '<div class="decisao" style="color:' + cor + '">' + decisao + '</div>' +
+    '<div>Índice de risco: <b>' + total + ' pontos</b></div>' +
+    '<div>Score: ' + pScore + ' pontos<br>' +
+    'Comprometimento de renda: ' + pComp + ' pontos<br>' +
+    'Atrasos: ' + pAtr + ' pontos<br>' +
+    'Uso do limite: ' + pUso + ' pontos</div>' +
+    '<div>Probabilidade simulada de inadimplência: ' + prob + '%</div>';
+}
+['score','comp','atr','uso'].forEach(id => $(id).addEventListener('input', calcular));
+calcular();
+</script>
+</body>
+</html>
