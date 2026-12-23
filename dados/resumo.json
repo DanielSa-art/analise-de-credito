@@ -1,0 +1,14 @@
+{
+  "total_clientes": 500,
+  "decisoes": {
+    "Aprovar": 209,
+    "Revisão manual": 204,
+    "Recusar": 87
+  },
+  "score_medio": 674.4,
+  "renda_media": 4295.66,
+  "risco_medio": 30.9,
+  "pct_revisao_manual": 40.8,
+  "inadimplentes_simulados": 107,
+  "taxa_inadimplencia_pct": 21.4
+}
